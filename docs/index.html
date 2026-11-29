@@ -1025,9 +1025,9 @@
             <span class="exec-badge-tag emerald">BitVM2 Tapscript</span>
             <span><strong>-22.22%</strong> <span class="code-pill">OP_M31_MUL</span> (<span class="code-pill">16→9→7</span>)</span>
           </a>
-          <a class="exec-badge" href="https://github.com/ZcashCommunityGrants/zcashcommunitygrants/issues/590" target="_blank" rel="noopener noreferrer">
-            <span class="exec-badge-tag">Halo2 / Zcash #590</span>
-            <span><strong>-29.85%</strong> <span class="code-pill">BLS12-381</span> PlonKish cells</span>
+          <a class="exec-badge" href="https://github.com/zcash/halo2/pull/1012" target="_blank" rel="noopener noreferrer">
+            <span class="exec-badge-tag emerald">zcash/halo2#1012 MERGED</span>
+            <span><strong>1.70x</strong> <span class="code-pill">halo2_poseidon</span> · <strong>-29.85%</strong> <span class="code-pill">Fp12</span> cells</span>
           </a>
           <a class="exec-badge" href="#soundness">
             <span class="exec-badge-tag rose">Security Credit</span>
@@ -1061,7 +1061,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-tag">Production Compiler, Verifier &amp; Formal Proof Track Record</div>
-          <h2 class="section-title">Nine Live Open Upstream PRs + Multi-Target Verifier Suite</h2>
+          <h2 class="section-title">Thirteen Upstream PRs (2 Merged, 2 Approved) + Multi-Target Verifier Suite</h2>
           <p class="section-desc">
             Every claim is backed by reproducible compiler constraint counts, Criterion CPU &amp; Scarb Cairo VM benchmarks, zero-dependency Core Lean 4 proofs, and adversarial soundness tests running inside the target codebases.
           </p>
@@ -1154,17 +1154,17 @@
           <article class="pr-card">
             <div>
               <div class="pr-top">
-                <a class="pr-badge" href="https://github.com/aleo-labs-protocol/snarkVM/pull/3908" target="_blank" rel="noopener noreferrer">
-                  snarkVM#3908 · #3914 · #3915 ↗
+                <a class="pr-badge emerald" href="https://github.com/aleo-labs-protocol/snarkVM/pull/3914" target="_blank" rel="noopener noreferrer">
+                  snarkVM#3914 MERGED · #3933 &amp; #3915 APPROVED · #3937 ↗
                 </a>
-                <span class="pr-stat">-26.96% Full Pairing · -32.91% FinalExp</span>
+                <span class="pr-stat">-9.9% transfer_public · -26.96% Pair</span>
               </div>
-              <h3>Aleo <span class="code-pill">BLS12-377</span> 768-Bit Lazy Reduction &amp; Karabina <span class="code-pill">cyclotomic_exp</span></h3>
+              <h3>Aleo <span class="code-pill">snarkVM</span> Karabina <span class="code-pill">cyclotomic_exp</span>, Affine <span class="code-pill">G2</span> Lines &amp; Signed-Digit MSM</h3>
               <p style="margin-top: 8px;">
-                Compile-time-certified 768-bit (<span class="code-pill">136 q^2 &lt; q * R</span>) lazy Montgomery towers (<span class="code-pill">#3908</span>), Karabina 16-slot stack batch decompression (<span class="code-pill">#3914</span>), and <span class="code-pill">f = 1</span> Miller loop (<span class="code-pill">#3915</span>) cut <span class="code-pill">pairing_full</span> <span class="code-pill">881.49 → 643.82 µs</span> (<span class="code-pill">-26.96%</span>) and <span class="code-pill">final_exp</span> (<span class="code-pill">-32.91%</span>).
+                Merged Karabina 16-slot batch decompression (<span class="code-pill">#3914</span>), approved affine <span class="code-pill">G2</span> lines (<span class="code-pill">#3933</span>, AWS <span class="code-pill">c8i</span> IFMA <span class="code-pill">-12.1%</span> Miller loop) &amp; <span class="code-pill">f = 1</span> Miller step (<span class="code-pill">#3915</span>), signed-digit bucket MSM (<span class="code-pill">#3937</span>, <span class="code-pill">-9.3%..-9.9%</span> <span class="code-pill">transfer_public</span> proving), and 768-bit lazy towers (<span class="code-pill">#3908</span>).
               </p>
             </div>
-            <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3908" target="_blank" rel="noopener noreferrer">Inspect snarkVM #3908 / #3914 / #3915 series →</a>
+            <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3937" target="_blank" rel="noopener noreferrer">Inspect snarkVM 5-PR series &amp; AWS benchmarks →</a>
           </article>
         </div>
 
@@ -1221,17 +1221,17 @@
           <article class="pr-card">
             <div>
               <div class="pr-top">
-                <a class="pr-badge" href="https://github.com/ZcashCommunityGrants/zcashcommunitygrants/issues/590" target="_blank" rel="noopener noreferrer">
-                  Zcash ZCG #590 ↗
+                <a class="pr-badge emerald" href="https://github.com/zcash/halo2/pull/1012" target="_blank" rel="noopener noreferrer">
+                  zcash/halo2#1012 MERGED · bls12_381#173 ↗
                 </a>
-                <span class="pr-stat">-29.85% BLS12-381 Cells</span>
+                <span class="pr-stat">1.70x Poseidon · 3.22x G1 Affine · -29.85% Cells</span>
               </div>
-              <h3>Halo2 / Zcash &amp; Pasta <span class="code-pill">#![no_std]</span></h3>
+              <h3>Zcash <span class="code-pill">halo2_poseidon</span>, <span class="code-pill">bls12_381</span> &amp; Pasta <span class="code-pill">#![no_std]</span></h3>
               <p style="margin-top: 8px;">
-                Cyclotomic <span class="code-pill">CRT-30</span> cuts <span class="code-pill">BLS12-381</span> <span class="code-pill">Fp12</span> PlonKish lookup cells <span class="code-pill">48,697 → 34,159</span> (<span class="code-pill">-29.85%</span> @ <span class="code-pill">12b/64b</span>; <span class="code-pill">-27.56%</span> @ <span class="code-pill">16b/88b</span>), sparse <span class="code-pill">mul_by_014</span> Rank-18 (<span class="code-pill">-66.67%</span>), and Pasta CRT <span class="code-pill">-13.05%</span>.
+                Merged zero-alloc sparse-MDS <span class="code-pill">halo2_poseidon</span> (<span class="code-pill">#1012</span>, <span class="code-pill">-41.07%</span> / <span class="code-pill">1.70x</span>), 62-bit Bernstein-Yang <span class="code-pill">Fp::invert_vartime</span> (<span class="code-pill">bls12_381#173</span>, <span class="code-pill">3.22x</span> <span class="code-pill">G1::to_affine</span>), and <span class="code-pill">CRT-30</span> PlonKish lookup cells (<span class="code-pill">-29.85%</span>, <a href="https://github.com/ZcashCommunityGrants/zcashcommunitygrants/issues/590" target="_blank" rel="noopener noreferrer">ZCG #590</a>).
               </p>
             </div>
-            <a href="https://github.com/ZcashCommunityGrants/zcashcommunitygrants/issues/590" target="_blank" rel="noopener noreferrer">Inspect ZCG #590 proposal →</a>
+            <a href="https://github.com/zcash/halo2/pull/1012" target="_blank" rel="noopener noreferrer">Inspect merged zcash/halo2#1012 &amp; ZCG #590 →</a>
           </article>
 
           <article class="pr-card">
@@ -1315,11 +1315,11 @@
                 <td class="win">-9.81% (-478,847 gates)</td>
               </tr>
               <tr>
-                <td><strong>Aleo snarkVM</strong> <span class="code-pill">Bls12_377::pairing</span> &amp; <span class="code-pill">final_exp</span></td>
-                <td class="mono"><a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3908" target="_blank" rel="noopener noreferrer">snarkVM#3908</a> · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3914" target="_blank" rel="noopener noreferrer">#3914</a> · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3915" target="_blank" rel="noopener noreferrer">#3915</a></td>
-                <td class="mono">881.49 µs / 508.02 µs</td>
-                <td class="mono">643.82 µs / 340.83 µs</td>
-                <td class="win">-26.96% (1.37x) / -32.91%</td>
+                <td><strong>Aleo snarkVM</strong> <span class="code-pill">transfer_public</span> MSM &amp; <span class="code-pill">Bls12_377</span> pairing</td>
+                <td class="mono"><a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3914" target="_blank" rel="noopener noreferrer">snarkVM#3914</a> (Merged) · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3933" target="_blank" rel="noopener noreferrer">#3933</a> · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3937" target="_blank" rel="noopener noreferrer">#3937</a> · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3915" target="_blank" rel="noopener noreferrer">#3915</a> · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3908" target="_blank" rel="noopener noreferrer">#3908</a></td>
+                <td class="mono">881.49 µs pair / baseline MSM</td>
+                <td class="mono">643.82 µs pair / signed-digit MSM</td>
+                <td class="win">-9.9% transfer_public / -26.96% pair</td>
               </tr>
               <tr>
                 <td><strong>arkworks-rs/algebra</strong> <span class="code-pill">BLS12-381</span> &amp; <span class="code-pill">BLS12-377</span></td>
@@ -1336,11 +1336,11 @@
                 <td class="win">-25.93% vs W (-90.11% SB) / -62.50%</td>
               </tr>
               <tr>
-                <td><strong>Halo2 / Zcash</strong> <span class="code-pill">BLS12-381</span> <span class="code-pill">Fp12</span> (<span class="code-pill">12b/64b</span> &amp; <span class="code-pill">16b/88b</span>)</td>
-                <td class="mono"><a href="https://github.com/ZcashCommunityGrants/zcashcommunitygrants/issues/590" target="_blank" rel="noopener noreferrer">ZCG #590</a> · <a href="https://github.com/Impius-Lab/zk-bilinear-opt/blob/main/rust_crates/src/halo2_gadgets.rs" target="_blank" rel="noopener noreferrer">halo2_gadgets.rs</a></td>
-                <td class="mono">48,697 / 33,787 cells</td>
-                <td class="mono">34,159 / 24,475 cells</td>
-                <td class="win">-29.85% / -27.56% (CRT-30)</td>
+                <td><strong>Zcash Halo2 &amp; bls12_381</strong> <span class="code-pill">halo2_poseidon</span> &amp; <span class="code-pill">Fp12</span></td>
+                <td class="mono"><a href="https://github.com/zcash/halo2/pull/1012" target="_blank" rel="noopener noreferrer">halo2#1012</a> (Merged) · <a href="https://github.com/zkcrypto/bls12_381/pull/173" target="_blank" rel="noopener noreferrer">bls12_381#173</a> · <a href="https://github.com/ZcashCommunityGrants/zcashcommunitygrants/issues/590" target="_blank" rel="noopener noreferrer">ZCG #590</a></td>
+                <td class="mono">51.63 µs hash / 48,697 cells</td>
+                <td class="mono">30.42 µs hash / 34,159 cells</td>
+                <td class="win">-41.07% Poseidon / -29.85% CRT-30</td>
               </tr>
               <tr>
                 <td><strong>Starknet Cairo</strong> <span class="code-pill">zk_qm31_opt</span> (64-iter Scarb VM)</td>
