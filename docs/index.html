@@ -1061,7 +1061,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-tag">Production Compiler, Verifier &amp; Formal Proof Track Record</div>
-          <h2 class="section-title">Thirteen Upstream PRs (2 Merged, 2 Approved) + Multi-Target Verifier Suite</h2>
+          <h2 class="section-title">Thirteen Upstream PRs (3 Merged, 1 Approved) + Multi-Target Verifier Suite</h2>
           <p class="section-desc">
             Every claim is backed by reproducible compiler constraint counts, Criterion CPU &amp; Scarb Cairo VM benchmarks, zero-dependency Core Lean 4 proofs, and adversarial soundness tests running inside the target codebases.
           </p>
@@ -1154,14 +1154,14 @@
           <article class="pr-card">
             <div>
               <div class="pr-top">
-                <a class="pr-badge emerald" href="https://github.com/aleo-labs-protocol/snarkVM/pull/3914" target="_blank" rel="noopener noreferrer">
-                  snarkVM#3914 MERGED · #3933 &amp; #3915 APPROVED · #3937 ↗
+                <a class="pr-badge emerald" href="https://github.com/aleo-labs-protocol/snarkVM/pull/3933" target="_blank" rel="noopener noreferrer">
+                  snarkVM#3914 &amp; #3933 MERGED · #3915 APPROVED · #3937 ↗
                 </a>
-                <span class="pr-stat">-9.9% transfer_public · -26.96% Pair</span>
+                <span class="pr-stat">253M Fuzz Execs · -9.9% transfer_public · -26.96% Pair</span>
               </div>
               <h3>Aleo <span class="code-pill">snarkVM</span> Karabina <span class="code-pill">cyclotomic_exp</span>, Affine <span class="code-pill">G2</span> Lines &amp; Signed-Digit MSM</h3>
               <p style="margin-top: 8px;">
-                Merged Karabina 16-slot batch decompression (<span class="code-pill">#3914</span>), approved affine <span class="code-pill">G2</span> lines (<span class="code-pill">#3933</span>, AWS <span class="code-pill">c8i</span> IFMA <span class="code-pill">-12.1%</span> Miller loop) &amp; <span class="code-pill">f = 1</span> Miller step (<span class="code-pill">#3915</span>), signed-digit bucket MSM (<span class="code-pill">#3937</span>, <span class="code-pill">-9.3%..-9.9%</span> <span class="code-pill">transfer_public</span> proving), and 768-bit lazy towers (<span class="code-pill">#3908</span>).
+                Merged Karabina 16-slot batch decompression (<span class="code-pill">#3914</span>) &amp; affine <span class="code-pill">G2</span> lines (<span class="code-pill">#3933</span>, <strong>253M</strong> AWS AVX-512 IFMA differential fuzz executions / 35h, <span class="code-pill">-12.1%</span> IFMA / <span class="code-pill">-21.9%</span> scalar Miller loop), approved <span class="code-pill">f = 1</span> Miller step (<span class="code-pill">#3915</span>), signed-digit bucket MSM (<span class="code-pill">#3937</span>, <span class="code-pill">-9.3%..-9.9%</span> <span class="code-pill">transfer_public</span> proving), and 768-bit lazy towers (<span class="code-pill">#3908</span>).
               </p>
             </div>
             <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3937" target="_blank" rel="noopener noreferrer">Inspect snarkVM 5-PR series &amp; AWS benchmarks →</a>
@@ -1316,7 +1316,7 @@
               </tr>
               <tr>
                 <td><strong>Aleo snarkVM</strong> <span class="code-pill">transfer_public</span> MSM &amp; <span class="code-pill">Bls12_377</span> pairing</td>
-                <td class="mono"><a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3914" target="_blank" rel="noopener noreferrer">snarkVM#3914</a> (Merged) · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3933" target="_blank" rel="noopener noreferrer">#3933</a> · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3937" target="_blank" rel="noopener noreferrer">#3937</a> · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3915" target="_blank" rel="noopener noreferrer">#3915</a> · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3908" target="_blank" rel="noopener noreferrer">#3908</a></td>
+                <td class="mono"><a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3914" target="_blank" rel="noopener noreferrer">snarkVM#3914</a> &amp; <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3933" target="_blank" rel="noopener noreferrer">#3933</a> (Merged) · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3937" target="_blank" rel="noopener noreferrer">#3937</a> · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3915" target="_blank" rel="noopener noreferrer">#3915</a> · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3908" target="_blank" rel="noopener noreferrer">#3908</a></td>
                 <td class="mono">881.49 µs pair / baseline MSM</td>
                 <td class="mono">643.82 µs pair / signed-digit MSM</td>
                 <td class="win">-9.9% transfer_public / -26.96% pair</td>
