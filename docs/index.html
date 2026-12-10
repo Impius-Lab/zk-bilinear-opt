@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Impius-Lab Cryptographic Engineering — Certified ZK Gate Compression &amp; Prover Soundness</title>
-  <meta name="description" content="Basis-certified bilinear extension-tower kernels, Binius GF(2^128) binary towers, non-native CRT limb-carry soundness auditing, and 107 zero-sorry Lean 4 formal proofs for StarkWare Stwo, Cairo, Plonky3/SP1, Consensys gnark, Aleo snarkVM, arkworks, Halo2/Zcash (#590), and BitVM2." />
+  <meta name="description" content="Basis-certified bilinear extension-tower kernels, Binius GF(2^128) binary towers, non-native CRT limb-carry soundness auditing, 107 zero-sorry Lean 4 formal proofs, and AXIOM v12.2.0 for StarkWare Stwo, Cairo, Plonky3/SP1, Consensys gnark, Aleo snarkVM, arkworks, Zcash Halo2, and BitVM2." />
   <meta property="og:title" content="Impius-Lab Cryptographic Engineering — Certified ZK Gate Compression &amp; CRT Soundness" />
-  <meta property="og:description" content="Cut ZK prover &amp; verifier gates by 14%–90% across StarkWare Stwo, Cairo, Plonky3/SP1, Binius GF(2^128), Consensys gnark, Aleo snarkVM, arkworks, Halo2/Zcash, and BitVM2 — backed by 9 live upstream PRs and 107 zero-sorry Lean 4 proofs." />
+  <meta property="og:description" content="Cut ZK prover &amp; verifier gates by 14%–90% across StarkWare Stwo, Cairo, Plonky3/SP1, Binius GF(2^128), Consensys gnark, Aleo snarkVM, arkworks, Zcash Halo2, and BitVM2 — backed by 13 upstream PRs (4 merged, 1 approved), 313M+ fuzz runs, 107 zero-sorry Lean 4 proofs, and AXIOM v12.2.0." />
   <meta property="og:url" content="https://impius-lab-zk.weight-space-engineering.workers.dev" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Impius-Lab Cryptographic Engineering — Certified ZK Gate Compression" />
-  <meta name="twitter:description" content="13 Upstream PRs (2 Merged, 2 Approved) (arkworks#1199, snarkVM#3908–#3915, gnark, Plonky3, Stwo) · Binius GF(2^128) (-90.11% ANDs) · Zcash ZCG #590 · 107 Zero-Sorry Lean 4 Proofs (~7.2s)." />
+  <meta name="twitter:description" content="13 Upstream PRs (4 Merged, 1 Approved: snarkVM#3914/#3933/#3937, halo2#1012, Stwo#9/#10, Plonky3#2600, gnark#1950/#1951, arkworks#1199) · 313M+ Fuzz Runs · AXIOM v12.2.0 · 107 Lean 4 Proofs (~7.2s)." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d121d' stroke='%2338bdf8' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='monospace' font-size='34' font-weight='bold' fill='%2338bdf8'%3E%E2%8A%97%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
@@ -983,7 +983,7 @@
       <div class="container">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>13 Upstream PRs (2 Merged, 2 Approved) (ARKWORKS#1199 · SNARKVM#3908–#3915 · GNARK · PLONKY3 · STWO) · BINIUS GF(2^128) · ZCASH ZCG #590 · 107 LEAN 4 PROOFS (~7.2S)</span>
+          <span>13 Upstream PRs (4 Merged, 1 Approved: SNARKVM#3914/#3933/#3937 · HALO2#1012 · STWO#9/#10 · PLONKY3#2600 · GNARK#1950/#1951) · 313M+ FUZZ RUNS · AXIOM V12.2.0 · 107 LEAN 4 PROOFS (~7.2S)</span>
         </div>
         <h1>
           Cut Your ZK Prover &amp; Verifier Gates by <span class="grad">14%–59%</span> Without Trading Away CRT Soundness.
@@ -1061,7 +1061,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-tag">Production Compiler, Verifier &amp; Formal Proof Track Record</div>
-          <h2 class="section-title">Thirteen Upstream PRs (3 Merged, 1 Approved) + Multi-Target Verifier Suite</h2>
+          <h2 class="section-title">Thirteen Upstream PRs (4 Merged, 1 Approved) + Multi-Target Verifier Suite</h2>
           <p class="section-desc">
             Every claim is backed by reproducible compiler constraint counts, Criterion CPU &amp; Scarb Cairo VM benchmarks, zero-dependency Core Lean 4 proofs, and adversarial soundness tests running inside the target codebases.
           </p>
@@ -1154,21 +1154,21 @@
           <article class="pr-card">
             <div>
               <div class="pr-top">
-                <a class="pr-badge emerald" href="https://github.com/aleo-labs-protocol/snarkVM/pull/3933" target="_blank" rel="noopener noreferrer">
-                  snarkVM#3914 &amp; #3933 MERGED · #3915 APPROVED · #3937 ↗
+                <a class="pr-badge emerald" href="https://github.com/aleo-labs-protocol/snarkVM/pull/3937" target="_blank" rel="noopener noreferrer">
+                  snarkVM#3914, #3933 &amp; #3937 MERGED · #3915 APPROVED ↗
                 </a>
-                <span class="pr-stat">253M Fuzz Execs · -9.9% transfer_public · -26.96% Pair</span>
+                <span class="pr-stat">313M+ Fuzz Execs · -9.9% transfer_public · RTX 3060 GPU Reviews</span>
               </div>
               <h3>Aleo <span class="code-pill">snarkVM</span> Karabina <span class="code-pill">cyclotomic_exp</span>, Affine <span class="code-pill">G2</span> Lines &amp; Signed-Digit MSM</h3>
               <p style="margin-top: 8px;">
-                Merged Karabina 16-slot batch decompression (<span class="code-pill">#3914</span>) &amp; affine <span class="code-pill">G2</span> lines (<span class="code-pill">#3933</span>, <strong>253M</strong> AWS AVX-512 IFMA differential fuzz executions / 35h, <span class="code-pill">-12.1%</span> IFMA / <span class="code-pill">-21.9%</span> scalar Miller loop), approved <span class="code-pill">f = 1</span> Miller step (<span class="code-pill">#3915</span>), signed-digit bucket MSM (<span class="code-pill">#3937</span>, <span class="code-pill">-9.3%..-9.9%</span> <span class="code-pill">transfer_public</span> proving), and 768-bit lazy towers (<span class="code-pill">#3908</span>).
+                Merged Karabina 16-slot batch decompression (<span class="code-pill">#3914</span>), affine <span class="code-pill">G2</span> lines (<span class="code-pill">#3933</span>, <strong>253M</strong> AWS AVX-512 IFMA differential fuzz runs), and signed-digit bucket MSM (<span class="code-pill">#3937</span>, <strong>60.1M</strong> libFuzzer MSMs, <span class="code-pill">-23%..-34%</span> mid-size MSM, <span class="code-pill">-9.9%</span> <span class="code-pill">transfer_public</span> proving, credited in <span class="code-pill">#3941</span>), alongside approved <span class="code-pill">#3915</span>, <span class="code-pill">#3908</span>, and RTX 3060 CUDA prover reviews (<span class="code-pill">#3579</span>/<span class="code-pill">#3587</span>/<span class="code-pill">#3588</span>, all findings fixed upstream).
               </p>
             </div>
-            <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3937" target="_blank" rel="noopener noreferrer">Inspect snarkVM 5-PR series &amp; AWS benchmarks →</a>
+            <a href="https://github.com/aleo-labs-protocol/snarkVM/issues/3941" target="_blank" rel="noopener noreferrer">Inspect merged snarkVM PRs (#3941) &amp; GPU reviews →</a>
           </article>
         </div>
 
-        <!-- Stage-3 Multi-Backend Modules (Scarb Cairo, BitVM2, Lean 4, Zcash #590) -->
+        <!-- Stage-3 Multi-Backend Modules (Scarb Cairo, BitVM2, Lean 4, Halo2) -->
         <div class="module-grid">
           <article class="pr-card">
             <div>
@@ -1228,10 +1228,10 @@
               </div>
               <h3>Zcash <span class="code-pill">halo2_poseidon</span>, <span class="code-pill">bls12_381</span> &amp; Pasta <span class="code-pill">#![no_std]</span></h3>
               <p style="margin-top: 8px;">
-                Merged zero-alloc sparse-MDS <span class="code-pill">halo2_poseidon</span> (<span class="code-pill">#1012</span>, <span class="code-pill">-41.07%</span> / <span class="code-pill">1.70x</span>), 62-bit Bernstein-Yang <span class="code-pill">Fp::invert_vartime</span> (<span class="code-pill">bls12_381#173</span>, <span class="code-pill">3.22x</span> <span class="code-pill">G1::to_affine</span>), and <span class="code-pill">CRT-30</span> PlonKish lookup cells (<span class="code-pill">-29.85%</span>, <a href="https://github.com/ZcashCommunityGrants/zcashcommunitygrants/issues/590" target="_blank" rel="noopener noreferrer">ZCG #590</a>).
+                Merged zero-alloc sparse-MDS <span class="code-pill">halo2_poseidon</span> (<span class="code-pill">#1012</span>, <span class="code-pill">-41.07%</span> / <span class="code-pill">1.70x</span>), 62-bit Bernstein-Yang <span class="code-pill">Fp::invert_vartime</span> (<span class="code-pill">bls12_381#173</span>, <span class="code-pill">3.22x</span> <span class="code-pill">G1::to_affine</span>), and <span class="code-pill">CRT-30</span> PlonKish lookup cells (<span class="code-pill">-29.85%</span>, <a href="https://github.com/Impius-Lab/zk-bilinear-opt/blob/main/rust_crates/src/halo2_gadgets.rs" target="_blank" rel="noopener noreferrer">halo2_gadgets.rs</a>).
               </p>
             </div>
-            <a href="https://github.com/zcash/halo2/pull/1012" target="_blank" rel="noopener noreferrer">Inspect merged zcash/halo2#1012 &amp; ZCG #590 →</a>
+            <a href="https://github.com/zcash/halo2/pull/1012" target="_blank" rel="noopener noreferrer">Inspect merged zcash/halo2#1012 &amp; halo2_gadgets.rs →</a>
           </article>
 
           <article class="pr-card">
@@ -1316,7 +1316,7 @@
               </tr>
               <tr>
                 <td><strong>Aleo snarkVM</strong> <span class="code-pill">transfer_public</span> MSM &amp; <span class="code-pill">Bls12_377</span> pairing</td>
-                <td class="mono"><a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3914" target="_blank" rel="noopener noreferrer">snarkVM#3914</a> &amp; <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3933" target="_blank" rel="noopener noreferrer">#3933</a> (Merged) · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3937" target="_blank" rel="noopener noreferrer">#3937</a> · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3915" target="_blank" rel="noopener noreferrer">#3915</a> · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3908" target="_blank" rel="noopener noreferrer">#3908</a></td>
+                <td class="mono"><a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3914" target="_blank" rel="noopener noreferrer">snarkVM#3914</a>, <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3933" target="_blank" rel="noopener noreferrer">#3933</a> &amp; <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3937" target="_blank" rel="noopener noreferrer">#3937</a> (Merged) · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3915" target="_blank" rel="noopener noreferrer">#3915</a> · <a href="https://github.com/aleo-labs-protocol/snarkVM/pull/3908" target="_blank" rel="noopener noreferrer">#3908</a></td>
                 <td class="mono">881.49 µs pair / baseline MSM</td>
                 <td class="mono">643.82 µs pair / signed-digit MSM</td>
                 <td class="win">-9.9% transfer_public / -26.96% pair</td>
@@ -1337,7 +1337,7 @@
               </tr>
               <tr>
                 <td><strong>Zcash Halo2 &amp; bls12_381</strong> <span class="code-pill">halo2_poseidon</span> &amp; <span class="code-pill">Fp12</span></td>
-                <td class="mono"><a href="https://github.com/zcash/halo2/pull/1012" target="_blank" rel="noopener noreferrer">halo2#1012</a> (Merged) · <a href="https://github.com/zkcrypto/bls12_381/pull/173" target="_blank" rel="noopener noreferrer">bls12_381#173</a> · <a href="https://github.com/ZcashCommunityGrants/zcashcommunitygrants/issues/590" target="_blank" rel="noopener noreferrer">ZCG #590</a></td>
+                <td class="mono"><a href="https://github.com/zcash/halo2/pull/1012" target="_blank" rel="noopener noreferrer">halo2#1012</a> (Merged) · <a href="https://github.com/zkcrypto/bls12_381/pull/173" target="_blank" rel="noopener noreferrer">bls12_381#173</a> · <a href="https://github.com/Impius-Lab/zk-bilinear-opt/blob/main/rust_crates/src/halo2_gadgets.rs" target="_blank" rel="noopener noreferrer">halo2_gadgets.rs</a></td>
                 <td class="mono">51.63 µs hash / 48,697 cells</td>
                 <td class="mono">30.42 µs hash / 34,159 cells</td>
                 <td class="win">-41.07% Poseidon / -29.85% CRT-30</td>
@@ -1388,7 +1388,7 @@
                 <option value="cairo_scarb">Starknet Cairo Verifier (Scarb 2.21 zk_qm31_opt VM Steps)</option>
                 <option value="plonky3">Plonky3 / SP1 (BabyBear / KoalaBear / Mersenne31 AIRs)</option>
                 <option value="gnark_bls377">gnark BLS12-377 2-Chain (BW6-761 Recursive R1CS)</option>
-                <option value="halo2_zcash">Halo2 / Zcash #590 / Scroll (PlonKish Lookup &amp; Wrong-Field CRT)</option>
+                <option value="halo2_zcash">Halo2 / Zcash / Scroll (PlonKish Lookup &amp; Wrong-Field CRT)</option>
                 <option value="bitvm2">BitVM2 Bitcoin Tapscript Verifier (BIP-342 OP_M31_MUL)</option>
               </select>
             </div>
@@ -1502,7 +1502,7 @@
         <div class="cred-banner">
           <div>
             <strong style="color: var(--text-primary);">Public Cryptographic Security Credentials:</strong>
-            Accepted Security Researcher credit on <strong>Consensys <span class="code-pill">gnark</span></strong> &amp; <strong>Aztec Protocol</strong>, author of 13 Upstream PRs (2 Merged, 2 Approved) (<span class="code-pill">proving#9</span>, <span class="code-pill">proving#10</span>, <span class="code-pill">Plonky3#2600</span>, <span class="code-pill">gnark#1950</span>, <span class="code-pill">gnark#1951</span>, <span class="code-pill">snarkVM#3908</span>/<span class="code-pill">#3914</span>/<span class="code-pill">#3915</span>, <span class="code-pill">arkworks/algebra#1199</span>), and applicant on <a href="https://github.com/ZcashCommunityGrants/zcashcommunitygrants/issues/590" target="_blank" rel="noopener noreferrer">Zcash Community Grants #590</a>. All private vulnerability audits adhere strictly to coordinated disclosure rules.
+            Accepted Security Researcher credit on <strong>Consensys <span class="code-pill">gnark</span></strong> &amp; <strong>Aztec Protocol</strong>, author of 13 Upstream PRs (4 Merged, 1 Approved: <span class="code-pill">snarkVM#3914</span>/<span class="code-pill">#3933</span>/<span class="code-pill">#3937</span>, <span class="code-pill">halo2#1012</span>, <span class="code-pill">proving#9</span>/<span class="code-pill">#10</span>, <span class="code-pill">Plonky3#2600</span>, <span class="code-pill">gnark#1950</span>/<span class="code-pill">#1951</span>, <span class="code-pill">snarkVM#3908</span>/<span class="code-pill">#3915</span>, <span class="code-pill">arkworks/algebra#1199</span>, <span class="code-pill">bls12_381#173</span>), hardware CUDA prover reviewer (<span class="code-pill">snarkVM#3579</span>/<span class="code-pill">#3587</span>/<span class="code-pill">#3588</span>), and author of <a href="https://github.com/Impius-Lab/axiom" target="_blank" rel="noopener noreferrer">AXIOM v12.2.0</a>, <a href="https://github.com/Impius-Lab/sbpf-zk-bilinear" target="_blank" rel="noopener noreferrer">sbpf-zk-bilinear</a>, and <a href="https://github.com/Impius-Lab/omega-2-preprints" target="_blank" rel="noopener noreferrer">6 CERN Zenodo preprints</a> (+ IACR ePrint <span class="code-pill">xxxx/113989</span>). All private vulnerability audits adhere strictly to coordinated disclosure rules.
           </div>
           <a class="btn btn-outline" data-modal-pkg="tier1" href="mailto:2aghous94@gmail.com?subject=Confidential%20ZK%20Soundness%20Audit%20Inquiry">
             Request Confidential Audit →
@@ -1617,7 +1617,8 @@
       <div>
         Open-Source Verification Suite:
         <a href="https://github.com/Impius-Lab/zk-bilinear-opt" target="_blank" rel="noopener noreferrer">github.com/Impius-Lab/zk-bilinear-opt</a>
-        · <a href="https://github.com/ZcashCommunityGrants/zcashcommunitygrants/issues/590" target="_blank" rel="noopener noreferrer">Zcash ZCG #590</a>
+        · <a href="https://github.com/Impius-Lab/axiom" target="_blank" rel="noopener noreferrer">AXIOM v12.2.0</a>
+        · <a href="https://github.com/Impius-Lab/omega-2-preprints" target="_blank" rel="noopener noreferrer">6 Zenodo Preprints</a>
         · Dual-Licensed <span class="code-pill">MIT OR Apache-2.0</span>
       </div>
     </div>
@@ -1716,9 +1717,9 @@
     };
 
     /**
-     * Verified stack benchmark parameters grounded directly in our 13 upstream PRs (2 merged, 2 approved),
+     * Verified stack benchmark parameters grounded directly in our 13 upstream PRs (4 merged, 1 approved),
      * benchmarked `arkworks-rs/algebra` branch, `Binius` `GF(2^{2^k})` binary towers,
-     * Scarb Cairo `cairo_gadgets/`, BitVM2 `bitvm2_qm31.py`, `107`-theorem `lean4_certs/`, and Zcash ZCG #590.
+     * Scarb Cairo `cairo_gadgets/`, BitVM2 `bitvm2_qm31.py`, `107`-theorem `lean4_certs/`, and `Impius-Lab/axiom` v12.2.0.
      */
     const STACK_PROFILES = {
       gnark_emulated: {
@@ -1733,13 +1734,13 @@
       },
       arkworks_algebra: {
         name: "arkworks-rs/algebra (BLS12-381 / BLS12-377 / BN254)",
-        prLabel: "arkworks-rs/algebra#1199 · snarkVM#3908–#3915",
+        prLabel: "arkworks-rs/algebra#1199 · snarkVM#3908–#3937",
         prUrl: "https://github.com/arkworks-rs/algebra/pull/1199",
         gateReductionPct: 14.12, // Measured Criterion ark-bls12-381 Multi Pairing (1 pair): 1.2142 ms -> 1.0428 ms (-14.12%, 1.16x)
         bandLowPct: 12.71,       // Measured Criterion ark-bls12-377 Multi Pairing (1 pair): 1.3336 ms -> 1.1641 ms (-12.71%, 1.15x)
         bandHighPct: 17.79,      // Measured Criterion ark-bls12-381 Final Exponentiation: 663.42 us -> 545.40 us (-17.79%, 1.22x)
         primitiveHeadline: "ark-bls12-381 FinalExp: -17.79% (1.22x) & Pairing: -14.12% · ark-bls12-377 FinalExp: -14.77%",
-        noteHtml: "<strong>arkworks-rs/algebra#1199:</strong> Karabina compressed cyclotomic squaring (<span class='code-pill'>2</span> <span class='code-pill'>Fp4</span> sq/bit) + chunked 16-slot stack Montgomery batch decompression + 60-step Bernstein-Yang <span class='code-pill'>MontConfig::inverse</span> cut <strong>BLS12-381</strong> <span class='code-pill'>FinalExp</span> by <strong>-17.79%</strong> (<span class='code-pill'>663.42 → 545.40 µs</span>) and full pairing by <strong>-12.71% to -14.12%</strong> (<span class='code-pill'>#![no_std]</span>, <span class='code-pill'>0</span> heap allocs; up to <strong>-26.96%</strong> across <span class='code-pill'>snarkVM#3908–#3915</span>)."
+        noteHtml: "<strong>arkworks-rs/algebra#1199:</strong> Karabina compressed cyclotomic squaring (<span class='code-pill'>2</span> <span class='code-pill'>Fp4</span> sq/bit) + chunked 16-slot stack Montgomery batch decompression + 60-step Bernstein-Yang <span class='code-pill'>MontConfig::inverse</span> cut <strong>BLS12-381</strong> <span class='code-pill'>FinalExp</span> by <strong>-17.79%</strong> (<span class='code-pill'>663.42 → 545.40 µs</span>) and full pairing by <strong>-12.71% to -14.12%</strong> (<span class='code-pill'>#![no_std]</span>, <span class='code-pill'>0</span> heap allocs; up to <strong>-26.96%</strong> across <span class='code-pill'>snarkVM#3908–#3937</span>)."
       },
       binius_binary: {
         name: "Binius GF(2^128) & AES GF(2^8) Binary Towers",
@@ -1792,14 +1793,14 @@
         noteHtml: "<strong>Consensys/gnark#1950:</strong> Pure zero-addition coordinate permutations into <span class='code-pill'>Y^6 + 5</span> (Rank-11) and <span class='code-pill'>W^12 + 5</span> (Rank-23) cut native <span class='code-pill'>BW6-761</span> outer-verifier <span class='code-pill'>PairingCheck</span> R1CS constraints from <strong>6,339 to 4,257 (-32.84%)</strong>."
       },
       halo2_zcash: {
-        name: "Halo2 / Zcash #590 / Scroll",
-        prLabel: "Zcash ZCG #590 · halo2_gadgets.rs",
-        prUrl: "https://github.com/ZcashCommunityGrants/zcashcommunitygrants/issues/590",
+        name: "Halo2 / Zcash / Scroll",
+        prLabel: "zcash/halo2#1012 MERGED · halo2_gadgets.rs",
+        prUrl: "https://github.com/zcash/halo2/pull/1012",
         gateReductionPct: 27.56, // Exact Halo2LookupCostModel (lookup=16b, 5x88b): 33,787 -> 24,475 cells (-27.56%)
         bandLowPct: 24.49,       // lookup=8b, 5x88b: 52,243 -> 39,451 (-24.49%)
         bandHighPct: 29.85,      // lookup=12b, 6x64b: 48,697 -> 34,159 (-29.85%)
         primitiveHeadline: "Halo2 BLS12-381 Fp12 (CRT-30): -24.49%..-29.85% cells · Pasta wrong-field: -9.94%..-13.05%",
-        noteHtml: "<strong>Zcash Community Grants #590 (<span class='code-pill'>halo2_gadgets.rs</span>):</strong> Cyclotomic <span class='code-pill'>CRT-30</span> stays strictly inside the <span class='code-pill'>5x88</span>-bit &amp; <span class='code-pill'>6x64</span>-bit carry ceiling (<span class='code-pill'>0</span> pre-reductions vs <span class='code-pill'>22</span> on naive Rank-23), cutting PlonKish lookup + <span class='code-pill'>FlexGate</span> cells by <strong>-24.49% to -29.85%</strong> alongside sparse <span class='code-pill'>mul_by_014</span> Rank-18 (<span class='code-pill'>-66.67%</span>)."
+        noteHtml: "<strong>Halo2 &amp; Zcash (<span class='code-pill'>halo2#1012</span> MERGED · <span class='code-pill'>halo2_gadgets.rs</span>):</strong> Cyclotomic <span class='code-pill'>CRT-30</span> stays strictly inside the <span class='code-pill'>5x88</span>-bit &amp; <span class='code-pill'>6x64</span>-bit carry ceiling (<span class='code-pill'>0</span> pre-reductions vs <span class='code-pill'>22</span> on naive Rank-23), cutting PlonKish lookup + <span class='code-pill'>FlexGate</span> cells by <strong>-24.49% to -29.85%</strong> alongside sparse <span class='code-pill'>mul_by_014</span> Rank-18 (<span class='code-pill'>-66.67%</span>)."
       },
       bitvm2: {
         name: "BitVM2 Bitcoin Tapscript Verifier",
