@@ -1,0 +1,68 @@
+mod pqc1_mlkem
+
+fn mlkem_add_mod(a: i32, b: i32) -> i32 with [pure]
+  req a >= 0 && a < 3329 && b >= 0 && b < 3329
+  ens ret >= 0 && ret < 3329 && (ret == a + b || ret + 3329 == a + b)
+{
+  let s: i32 = a + b;
+  if s >= 3329 then { s - 3329 } else { s }
+}
+
+fn mlkem_sub_mod(a: i32, b: i32) -> i32 with [pure]
+  req a >= 0 && a < 3329 && b >= 0 && b < 3329
+  ens ret >= 0 && ret < 3329 && (ret == a - b || ret == a - b + 3329)
+{
+  let d: i32 = a - b;
+  if d < 0 then { d + 3329 } else { d }
+}
+
+fn mlkem_barrett_mod(a: i32) -> i32 with [pure]
+  req a >= -32768 && a <= 32767
+  ens ret >= -1664 && ret <= 1664 && ((a - ret) % 3329 == 0)
+{
+  let t: i32 = ((a * 20159) + 33554432) >> 26;
+  a - t * 3329
+}
+
+fn mlkem_mont_shift_id(a: i32) -> i32 with [pure]
+  req a >= -109084671 && a <= 109088000
+  ens ret >= -3328 && ret <= 3328 && ((ret << 16) == a + ((((((a << 11) + (a << 10) + (a << 8) - a) << 16) >> 16) << 11) + (((((a << 11) + (a << 10) + (a << 8) - a) << 16) >> 16) << 10) + (((((a << 11) + (a << 10) + (a << 8) - a) << 16) >> 16) << 8) + ((((a << 11) + (a << 10) + (a << 8) - a) << 16) >> 16)))
+{
+  let t: i32 = (((a << 11) + (a << 10) + (a << 8) - a) << 16) >> 16;
+  let tq: i32 = (t << 11) + (t << 10) + (t << 8) + t;
+  (a + tq) >> 16
+}
+
+fn mlkem_plantard_inv_lo16(c_lo: u32) -> u32 with [pure]
+  req c_lo <= 65535
+  ens ret <= 65535 && (((((ret << 11) + (ret << 10) + (ret << 8) + ret) - c_lo) & 65535) == 0)
+{
+  let p: u32 = (c_lo << 16) - (c_lo << 11) - (c_lo << 10) - (c_lo << 8) + c_lo;
+  p & 65535
+}
+
+fn mlkem_plantard_inv_carry16(c_lo: u32) -> u32 with [pure]
+  req c_lo <= 65535
+  ens ret <= 65535 && (((((ret << 11) + (ret << 10) + (ret << 8) + ret) + (((((((c_lo << 16) - (c_lo << 11) - (c_lo << 10) - (c_lo << 8) + c_lo) & 65535) << 11) + ((((c_lo << 16) - (c_lo << 11) - (c_lo << 10) - (c_lo << 8) + c_lo) & 65535) << 10) + ((((c_lo << 16) - (c_lo << 11) - (c_lo << 10) - (c_lo << 8) + c_lo) & 65535) << 8) + (((c_lo << 16) - (c_lo << 11) - (c_lo << 10) - (c_lo << 8) + c_lo) & 65535)) - c_lo) >> 16)) & 65535) == 0)
+{
+  let p0: u32 = (c_lo << 16) - (c_lo << 11) - (c_lo << 10) - (c_lo << 8) + c_lo;
+  let k0: u32 = p0 >> 16;
+  let t1: u32 = ((c_lo << 15) - (c_lo << 12) - (c_lo << 10) - (c_lo << 7) + (c_lo << 5) + (c_lo << 3)) & 65535;
+  (t1 + k0) & 65535
+}
+
+fn mlkem_plantard_shift_id(c: i64, u: i64) -> i64 with [pure]
+  req c >= -1527254272 && c <= 2549612543 && u >= -2147483648 && u <= 2147483647 && (((((u << 11) + (u << 10) + (u << 8) + u) - c) & 4294967295) == 0)
+  ens ret >= -1665 && ret <= 1664 && ((ret << 32) + c == ((u << 11) + (u << 10) + (u << 8) + u))
+{
+  let hi: i64 = u >> 16;
+  let hp: i64 = hi + 8;
+  ((hp << 11) + (hp << 10) + (hp << 8) + hp) >> 16
+}
+
+fn mlkem_butterfly_bound(a: i32, b: i32, t: i32) -> i32 with [pure]
+  req a >= -23296 && a <= 23296 && b >= -23296 && b <= 23296 && t >= -3328 && t <= 3328
+  ens ret >= -26624 && ret <= 26624 && (a + t) >= -26624 && (a + t) <= 26624 && (a - t) >= -26624 && (a - t) <= 26624 && (a + t) <= 32767 && (a - t) >= -32768
+{
+  a + t
+}

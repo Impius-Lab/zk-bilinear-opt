@@ -6,8 +6,9 @@
 [![no_std Rust](https://img.shields.io/badge/rust-no__std-DEA584.svg)](./rust_crates/Cargo.toml)
 [![Cairo 2.21+](https://img.shields.io/badge/cairo-2.21%2B-FF4F00.svg)](./cairo_gadgets/Scarb.toml)
 [![Lean 4 v4.36.0](https://img.shields.io/badge/lean4-107%20thms%20%7C%20zero--sorry-5B21B6.svg)](./lean4_certs/lakefile.toml)
+[![AXIOM v12.2.0 BV-LRAT](https://img.shields.io/badge/AXIOM%20v12.2.0-19%20LRAT%20certs%20%7C%200%20RAT-059669.svg)](./axiom_lrat_certs/README.md)
 
-`zk-bilinear-opt` is an exact finite-field & binary-tower bilinear rank certifier, non-native limb-carry Pareto optimizer, **`107`-theorem zero-`sorry` Core Lean 4** formal proof suite ([`lean4_certs/`](./lean4_certs/README.md)), and deterministic `#![no_std]` Rust / Go / Cairo / BitVM2 code generator for Zero-Knowledge STARK and SNARK extension towers (**StarkWare `stwo` & Cairo**, **`Plonky3` / `SP1`**, **`Binius` $`\mathrm{GF}(2^{2^k})`$ & `AES` $`\mathrm{GF}(2^8)`$**, **`Consensys/gnark`**, **Aleo `snarkVM` (`BLS12-377`)**, **`arkworks-rs/algebra`**, **Zcash `Halo2` / `Pasta` / `BLS12-381`**, and **BitVM2 Tapscript**) — accompanied by our live Cloudflare Workers Static Assets B2B storefront ([`https://impius-lab-zk.weight-space-engineering.workers.dev`](https://impius-lab-zk.weight-space-engineering.workers.dev)).
+`zk-bilinear-opt` is an exact finite-field & binary-tower bilinear rank certifier, non-native limb-carry Pareto optimizer, **`107`-theorem zero-`sorry` Core Lean 4** formal proof suite ([`lean4_certs/`](./lean4_certs/README.md)), **`19`-kernel zero-Z3 `AXIOM v12.2.0` bit-vector LRAT** certification bundle ([`axiom_lrat_certs/`](./axiom_lrat_certs/README.md): `7` STARK `M31`/`QM31`/`BabyBear^4` + `8` FIPS 203 `ML-KEM` + `4` FIPS 204 `ML-DSA`, `836,500` RUP steps, `0` RAT), and deterministic `#![no_std]` Rust / Go / Cairo / BitVM2 code generator for Zero-Knowledge STARK and SNARK extension towers (**StarkWare `stwo` & Cairo**, **`Plonky3` / `SP1`**, **`Binius` $`\mathrm{GF}(2^{2^k})`$ & `AES` $`\mathrm{GF}(2^8)`$**, **`Consensys/gnark`**, **Aleo `snarkVM` (`BLS12-377`)**, **`arkworks-rs/algebra`**, **Zcash `Halo2` / `Pasta` / `BLS12-381`**, and **BitVM2 Tapscript**) — accompanied by our live Cloudflare Workers Static Assets B2B storefront ([`https://impius-lab-zk.weight-space-engineering.workers.dev`](https://impius-lab-zk.weight-space-engineering.workers.dev)).
 
 ---
 
@@ -147,7 +148,7 @@ Live open PR: [`https://github.com/Plonky3/Plonky3/pull/2600`](https://github.co
 
 ### 2.4 [`starkware-libs/proving#9`](https://github.com/starkware-libs/proving/pull/9) & [`#10`](https://github.com/starkware-libs/proving/pull/10) (`stwo`): `CM31`/`QM31` & Multi-Backend AIR Compression
 
-Live open PRs: [`https://github.com/starkware-libs/proving/pull/9`](https://github.com/starkware-libs/proving/pull/9) (`perf/qm31-min-rank-and-verifier-ops` @ `149dcdf`, base `9bc8c8d`) and [`https://github.com/starkware-libs/proving/pull/10`](https://github.com/starkware-libs/proving/pull/10) (`fix/simd-base-column-into-cpu-vec-ub` @ `89e13e9`, fixing a `GlobalAlloc::dealloc` `align = 64 -> 4` UB / Windows `0xc0000374` crash in `BaseColumn::into_cpu_vec`). Accelerates scalar `CM31` and `QM31` arithmetic in `crates/stwo` (`2.71x` `QM31::mul`, `2.55x` `QM31::square`, plus public `const fn QM31::mul_rank7`) and replaces 20-mul schoolbook `QM31` expansion in `crates/airs` (`Qm31Ops` & `QM31AddMulOpcode`) across all 5 `[AIR-GENERATED]` Rust SIMD, Rust circuit verifier, and Cairo verifier components:
+Live open PRs: [`https://github.com/starkware-libs/proving/pull/9`](https://github.com/starkware-libs/proving/pull/9) (`perf/qm31-min-rank-and-verifier-ops` benchmarked @ `149dcdf` vs. base `9bc8c8d`, synced conflict-free with upstream `main` @ `2069f76`) and [`https://github.com/starkware-libs/proving/pull/10`](https://github.com/starkware-libs/proving/pull/10) (`fix/simd-base-column-into-cpu-vec-ub` @ `89e13e9`, fixing a `GlobalAlloc::dealloc` `align = 64 -> 4` UB / Windows `0xc0000374` crash in `BaseColumn::into_cpu_vec`). Accelerates scalar `CM31` and `QM31` arithmetic in `crates/stwo` (`2.71x` `QM31::mul`, `2.55x` `QM31::square`, plus public `const fn QM31::mul_rank7`) and replaces 20-mul schoolbook `QM31` expansion in `crates/airs` (`Qm31Ops` & `QM31AddMulOpcode`) across all 5 `[AIR-GENERATED]` Rust SIMD, Rust circuit verifier, and Cairo verifier components:
 
 #### A. `stwo` Scalar CPU Throughput & Latency (`--release`, `core::hint::black_box`)
 
@@ -175,15 +176,16 @@ Live open PRs: [`https://github.com/starkware-libs/proving/pull/9`](https://gith
 
 > **Backend Cost Dichotomy (`{0, +1, -1}` Karatsuba-9 vs `Rank-7`)**: In R1CS, PlonK, and `Plonky3`'s `p3-air`, scaling by a base-field constant $`c \in \mathbb{F}_p`$ has polynomial degree `0` (`0` multiplicative constraints), so Winograd / Alder–Strassen **`Rank-7`** (`7` `Var * Var` muls) is globally optimal (`16 -> 7`, `-56.25%`). Conversely, in StarkWare `proving`'s `air_code_gen` and `crates/circuits/src/ops.rs`, every non-unit `Const * Var` ($`c \notin \{0, 1\}`$) in `FeltExpr` lowers to an explicit `PackedM31 * PackedM31` SIMD mul in `SimdDomainEvaluator`, a `qm31_const * QM31` mul in `stwo_cairo_verifier`, and a `Qm31Ops::Mul` circuit gate in `stwo-circuits`! Under that cost model, `Rank-7` cuts `Var * Var` muls `20 -> 7` (`-65.0%`) but introduces `33` non-unit `Const * Var` muls (`22 -> 40` total muls), whereas **unimodular $`\{0, +1, -1\}`$ nested Karatsuba-9** (`qm31_mul_expr_in_air` with `AirBuilder::let_for_constraint` sharing) uses `9` `Var * Var` + `0` `Const * Var` = **`9` total multiplications (`-59.1%` vs `22`)** and `36` vs `38` total ops (`-5.3%`) across all three backends — while `qm31_mul_expr` and `qm31_mul_rank7_in_air` remain available for degree-0-folded backends.
 
-### 2.5 Cairo Verifier (`cairo_gadgets/`), BitVM2 Tapscript (`bitvm2_qm31.py`), `Binius` Binary Towers (`binary_tower.rs`), Zcash `Halo2` (`halo2_gadgets.rs`) & `107` Zero-`sorry` Lean 4 Proofs (`lean4_certs/`)
+### 2.5 Cairo Verifier (`cairo_gadgets/`), BitVM2 Tapscript (`bitvm2_qm31.py`), `Binius` Binary Towers (`binary_tower.rs`), Zcash `Halo2` (`halo2_gadgets.rs`), `107` Lean 4 Proofs (`lean4_certs/`) & `19` `AXIOM v12.2.0` BV-LRAT Proofs (`axiom_lrat_certs/`)
 
 - **Cairo Verifier Package ([`cairo_gadgets/`](./cairo_gadgets/README.md) — `zk_qm31_opt`, Scarb `2.21.0`)**: Implements canonical `u64`-backed Mersenne-31 single-fold arithmetic and compares `Schoolbook-16`, unimodular **`qm31_mul_karatsuba9`** / **`qm31_square_karatsuba6`** (`0` non-unit `Const * Var` muls, cutting 64-iter Cairo VM steps **`70,019 -> 51,641` (`-26.25%`)** and **`70,067 -> 39,738` (`-43.29%`)**), and **`qm31_mul_rank7`** (`7` `M31` variable-variable multiplications via $`\mathrm{QM31} \cong \mathbb{M}_{31}[v]/(v^4 - 4v^2 + 5)`$).
 - **BitVM2 Tapscript `QM31` Simulator ([`zk_bilinear/bitvm2_qm31.py`](./zk_bilinear/bitvm2_qm31.py) & [`tests/test_bitvm2_qm31.py`](./tests/test_bitvm2_qm31.py))**: Models `BIP-342` 4-byte `CScriptNum`-safe (`|x| <= 2^31 - 1`) `OP_M31_ADD`, `OP_M31_SUB`, `OP_M31_SCALE_SMALL` (`{2, 3, 4, 6, 12}`), and witness-hinted `4x8`-bit `OP_M31_MUL`, cutting `OP_M31_MUL` **`16 -> 9 -> 7`** (**`-22.22%`** vs `Karatsuba-9`, **`-56.25%`** vs `Schoolbook-16`), witness stack items **`352 -> 198 -> 158`** (`-20.20%` vs `Karatsuba-9`), and Script opcodes **`17,880 -> 10,224 -> 9,447`** (`-7.60%` vs `Karatsuba-9`).
 - **Characteristic-2 Binary Towers ([`zk_bilinear/binary_towers.py`](./zk_bilinear/binary_towers.py) & [`rust_crates/src/binary_tower.rs`](./rust_crates/src/binary_tower.rs))**: `#![no_std]`, `#![forbid(unsafe_code)]` Wiedemann (`Binius`) `gf2_2..gf2_128` towers (`3^k` `AND`s, `0`-`AND` Frobenius squaring, Itoh–Tsujii inversion), `GF(4)`/`GF(16)` Chudnovsky-CRT schedules (`Rank-24` on $`\mathcal{T}_3`$, `Rank-60` on $`\mathcal{T}_4`$, `1,620` `AND`s on $`\mathcal{T}_7 = \mathrm{GF}(2^{128})`$), and invertible $`\det = 1 \pmod 2`$ `AES` $`\mathrm{GF}(2^8)`$ isomorphism (`Rank-24`, `-62.50%` vs `64` schoolbook), exhaustively verified across all `65,536` AES byte pairs and `256` $`\mathrm{GF}(2^{16})`$ basis pairs.
 - **Zcash `Halo2` / `BLS12-381` & `Pasta` `#![no_std]` Module ([`rust_crates/src/halo2_gadgets.rs`](./rust_crates/src/halo2_gadgets.rs))**: Compile-time Vandermonde-verified generic `PrimeFieldOps` kernels (`Fp2` Rank-3, `Fp6` Rank-11, `Fp12` Rank-23, sparse Miller-loop `mul_by_014` **Rank-18 / Rank-19 / Rank-21**) plus exact `U1024` `Halo2LookupCostModel` (`FlexGate` + `RangeChip` over 255-bit `Pallas`/`Vesta`): **`CRT-30`** cuts non-native `BLS12-381` `Fp12` PlonKish cells by **`-24.49%` to `-29.85%`** (`0` pre-reductions vs `22` on naive `Rank-23`), and exact `quoBits` cuts `Pasta` wrong-field CRT cells by **`-9.94%` to `-13.05%`**.
 - **Zero-`sorry` Core Lean 4 Formal Proof Suite ([`lean4_certs/`](./lean4_certs/README.md) — `ZkBilinearCerts` `v0.2`, `lean4:v4.36.0`)**: Pure Core Lean 4 (`0` external Mathlib dependencies, clean scratch `lake build` in **`~7.2s–8.0s`**, **`107` `#print axioms`-verified theorems** = `22` zero-axiom constructive kernel terms + `85` standard `{propext, Classical.choice, Quot.sound}`, `0` `sorry`, `0` custom `axiom`s) spanning all 5 formal modules: [`Qm31Algebraic.lean`](./lean4_certs/ZkBilinearCerts/Qm31Algebraic.lean) (`21` theorems), [`M31Overflow.lean`](./lean4_certs/ZkBilinearCerts/M31Overflow.lean) (`16` theorems), [`CrtSoundness.lean`](./lean4_certs/ZkBilinearCerts/CrtSoundness.lean) (`9` theorems), [`Bls12_377Soundness.lean`](./lean4_certs/ZkBilinearCerts/Bls12_377Soundness.lean) (`38` theorems: 768-bit lazy Montgomery $`136 q^2 < q \cdot 2^{384}`$, $`W^{12} + 5`$ involution isomorphism, Karabina squaring & universal 3-branch decompression, Aleo `Fr` `CRT-30` carry non-wrap), and [`PastaBls12_381Crt.lean`](./lean4_certs/ZkBilinearCerts/PastaBls12_381Crt.lean) (`23` theorems: unimodular `BLS12-381` `Fp6`/`Fp12` trinomial isomorphisms and general odd-modulus CRT uniqueness for `Pasta` & `BLS12-381`).
+- **Zero-Z3 `AXIOM v12.2.0` Bit-Vector LRAT Proof Bundle ([`axiom_lrat_certs/`](./axiom_lrat_certs/README.md) — `19` Kernels, `836,500` RUP Steps, `0` RAT)**: Machine-level `Tier3BvLratZeroTrust` (`axiom-bv-lrat-tcb+axiom-lrat-tcb`, `0` SMT solver calls, `5.04 s` TCB checking time, `204,833` vars, `657,644` clauses) certificates covering **`7` STARK small-field kernels** (`M31` signed-62, `BabyBear` signed-62 & sharp Montgomery $`x < P(2^{32}+1)`$, Rank-`7` `QM31` & `BabyBear^4`: `504,436` RUP), **`8` NIST FIPS 203 `ML-KEM` kernels** (sharp Barrett, Montgomery, split-limb Plantard, `7`-layer NTT/INTT lazy envelopes: `283,910` RUP), and **`4` NIST FIPS 204 `ML-DSA` kernels** (sharp Montgomery, unique minimal full-`i32` centered Barrett shift `s = 53`, `8`-layer NTT/INTT: `48,154` RUP), verified offline and via `--live-axiom` in [`verify_lrat_bundle.py`](./axiom_lrat_certs/verify_lrat_bundle.py) (companion preprint: [`10.5281/zenodo.25151348`](https://doi.org/10.5281/zenodo.25151348)).
 - **Ecosystem Proposals, Related Verified Shipments & Storefront**:
-  - **Related Public Verification & Preprint Repos**: **[`Impius-Lab/axiom`](https://github.com/Impius-Lab/axiom)** (`AXIOM v12.2.0`: `#![forbid(unsafe_code)]` 21-crate Rust compiler with frozen `<2,000` LoC LF + `2,148` LoC BV-LRAT/Netlist TCBs, zero-Z3 STARK/FRI/folding auditors `A02d` binary-FRI / `A02f` Flowering Graph-Code IOPP / `A02e` LatticeFold+/SuperNeo / `A02c-v2` Northstar NTT, Hermitian AG binary towers `T_6..T_10`, and native AVX-512 GFNI/`VPTERNLOGD` LLVM IR lowering), **[`Impius-Lab/sbpf-zk-bilinear`](https://github.com/Impius-Lab/sbpf-zk-bilinear)** (`#![no_std]` zero-copy Lean-4-certified rank-7 `QM31`/`BabyBear^4` crate), and **[`Impius-Lab/omega-2-preprints`](https://github.com/Impius-Lab/omega-2-preprints)** (**6 permanent CERN Zenodo DOIs**: `10.5281/zenodo.24637760`, `.24637787`, `.24637810`, `.24637856`, `.25010892`, `.25010994`, plus IACR ePrint submission `xxxx/113989`).
+  - **Related Public Verification & Preprint Repos**: **[`Impius-Lab/axiom`](https://github.com/Impius-Lab/axiom)** (`AXIOM v12.2.0`: `#![forbid(unsafe_code)]` 21-crate Rust compiler with frozen `<2,000` LoC LF + `2,148` LoC BV-LRAT/Netlist TCBs, zero-Z3 STARK/FRI/folding auditors `A02d` binary-FRI / `A02f` Flowering Graph-Code IOPP / `A02e` LatticeFold+/SuperNeo / `A02c-v2` Northstar NTT, Hermitian AG binary towers `T_6..T_10`, and native AVX-512 GFNI/`VPTERNLOGD` LLVM IR lowering), **[`Impius-Lab/sbpf-zk-bilinear`](https://github.com/Impius-Lab/sbpf-zk-bilinear)** (`#![no_std]` zero-copy Lean-4-certified rank-7 `QM31`/`BabyBear^4` crate), and **[`Impius-Lab/omega-2-preprints`](https://github.com/Impius-Lab/omega-2-preprints)** (**9 permanent CERN Zenodo DOIs**: `10.5281/zenodo.24637760`, `.24637787`, `.24637810`, `.24637856`, `.25010892`, `.25010994`, [`.25151348`](https://doi.org/10.5281/zenodo.25151348), [`.25151426`](https://doi.org/10.5281/zenodo.25151426), [`.25151485`](https://doi.org/10.5281/zenodo.25151485)).
   - **Grant Specifications & Storefront**: Complete technical specifications in [`monetization/grants/`](./monetization/grants/) (`zk_ecosystem_grant.md`, `aleo_developer_grant.md`, `zcash_zcg_grant.md`, `ai_for_math_proposal.md`), paired with our 9-preset interactive Prover Cloud & L1 Verifier ROI Storefront ([`docs/index.html`](./docs/index.html)) configured for Cloudflare Workers Static Assets ([`wrangler.jsonc`](./wrangler.jsonc)).
 
 ### 2.6 [`aleo-labs-protocol/snarkVM#3914`](https://github.com/aleo-labs-protocol/snarkVM/pull/3914) (**MERGED**), [`#3933`](https://github.com/aleo-labs-protocol/snarkVM/pull/3933) (**MERGED**), [`#3937`](https://github.com/aleo-labs-protocol/snarkVM/pull/3937) (**MERGED**), [`#3915`](https://github.com/aleo-labs-protocol/snarkVM/pull/3915) (**APPROVED**) & [`#3908`](https://github.com/aleo-labs-protocol/snarkVM/pull/3908): `BLS12-377` Karabina `cyclotomic_exp`, Precomputed Affine `G2Prepared` Lines, Signed-Digit Bucket MSM, 768-Bit Lazy Reduction & GPU Prover Audits
@@ -258,33 +260,36 @@ In standalone non-native emulated `Fp` towers over a 254-bit SNARK scalar field,
 
 ## 4. Quickstart & Verification
 
-All six local verification suites run deterministically offline without external network calls:
+All seven local verification suites run deterministically offline without external network calls:
 
 ```powershell
-# 1. Python algebraic & artifact audit + 29 unittest checks (109,000+ fuzz, Binius/AES, BitVM2 & mutations)
+# 1. Python algebraic & artifact audit + 32 unittest checks (109,000+ fuzz, Binius/AES, BitVM2, AXIOM LRAT & mutations)
 .\.venv\Scripts\python.exe -m zk_bilinear.cli audit
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 
-# 2. Cairo QM31 verifier gadget suite (`zk_qm31_opt`: Schoolbook-16, Karatsuba-9/6 & Rank-7)
+# 2. AXIOM v12.2.0 BV-LRAT certificate bundle (19 STARK + ML-KEM + ML-DSA kernels, 836,500 RUP, 0 RAT; add --live-axiom <path> to replay)
+.\.venv\Scripts\python.exe axiom_lrat_certs/verify_lrat_bundle.py
+
+# 3. Cairo QM31 verifier gadget suite (`zk_qm31_opt`: Schoolbook-16, Karatsuba-9/6 & Rank-7)
 Push-Location cairo_gadgets
 scarb --offline test
 Pop-Location
 
-# 3. Pure Core Lean 4 formal soundness & bilinear optimality proofs (`107` theorems, `0` sorry, `0` custom axioms)
+# 4. Pure Core Lean 4 formal soundness & bilinear optimality proofs (`107` theorems, `0` sorry, `0` custom axioms)
 Push-Location lean4_certs
 lake build
 Pop-Location
 
-# 4. #![no_std] Rust, Binius/AES binary towers & Zcash Halo2 / BLS12-381 / Pasta gadget tests + strict Clippy
+# 5. #![no_std] Rust, Binius/AES binary towers & Zcash Halo2 / BLS12-381 / Pasta gadget tests + strict Clippy
 cargo +stable test --manifest-path rust_crates/Cargo.toml
 cargo +stable clippy --manifest-path rust_crates/Cargo.toml --all-targets -- -D warnings
 
-# 5. Native Go gadget test suite (QM31, Plonky3, BN254, BLS12-381 & [6]uint64 CIOS BLS12-377)
+# 6. Native Go gadget test suite (QM31, Plonky3, BN254, BLS12-381 & [6]uint64 CIOS BLS12-377)
 Push-Location go_gadgets
 go test -count=1 -v ./...
 Pop-Location
 
-# 6. Cloudflare Workers Static Assets B2B storefront dry-run bundle validation
+# 7. Cloudflare Workers Static Assets B2B storefront dry-run bundle validation
 npx --yes wrangler@latest deploy --dry-run
 ```
 
@@ -305,13 +310,14 @@ zk-bilinear-opt/
 │   └── cli.py              # CLI (`audit`, `verify`, `generate-all`, `report`)
 ├── cairo_gadgets/          # Standalone Scarb Cairo package `zk_qm31_opt` (`src/lib.cairo`, 12/12 tests)
 ├── lean4_certs/            # 107 zero-sorry Core Lean 4 proofs (`Qm31`, `M31Overflow`, `Crt`, `Bls12_377`, `PastaBls12_381`)
+├── axiom_lrat_certs/       # 19 zero-Z3 AXIOM v12.2.0 BV-LRAT proofs (7 STARK + 8 ML-KEM + 4 ML-DSA, 836,500 RUP)
 ├── targets/
 │   ├── qm31_stwo/          # Module A: StarkWare stwo QM31 (9 -> 7 muls, -22.22%, <2^63 u64-safe)
 │   ├── plonky3_extensions/ # Module B: BabyBear^{4,5}, KoalaBear^{4,8}, Goldilocks^{2,4,5} JSON + Rust
 │   └── pairing_towers/     # Module C: BN254, BLS12-381 & BLS12-377 Fp2/Fp6/Fp12 Pareto curves + certs
 ├── rust_crates/            # #![no_std] Rust crate (`generated.rs`, `binary_tower.rs`, Zcash `halo2_gadgets.rs`)
 ├── go_gadgets/             # Native Go module (`math/big` gadgets + zero-alloc [6]uint64 CIOS `bls12377_fp.go`)
-├── tests/                  # 29 unittest checks: Z/Fp/GF(2) basis proofs, BitVM2 traces, 109k+ fuzz & mutations
+├── tests/                  # 32 unittest checks: Z/Fp/GF(2) basis proofs, BitVM2 traces, AXIOM LRAT, 109k+ fuzz & mutations
 ├── docs/
 │   └── index.html          # Self-contained B2B storefront, 9-preset ROI calculator & Whop/USDC intake modal
 ├── wrangler.jsonc          # Cloudflare Workers Static Assets edge config (`impius-lab-zk` -> `./docs`)
