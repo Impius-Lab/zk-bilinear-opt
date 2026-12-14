@@ -291,6 +291,12 @@ class GF2BilinearSchedule:
     W: Tuple[Tuple[int, ...], ...]
     dag_xor_gates: Optional[int] = None
     description: str = ""
+    out_degree: Optional[int] = None
+    schoolbook_ands_override: Optional[int] = None
+
+    @property
+    def output_degree(self) -> int:
+        return self.degree if self.out_degree is None else self.out_degree
 
     @property
     def and_gates(self) -> int:
@@ -298,6 +304,8 @@ class GF2BilinearSchedule:
 
     @property
     def schoolbook_and_gates(self) -> int:
+        if self.schoolbook_ands_override is not None:
+            return self.schoolbook_ands_override
         return self.degree * self.degree
 
     @property
@@ -356,7 +364,7 @@ def evaluate_gf2_schedule(sched: GF2BilinearSchedule, a: int, b: int) -> int:
         m[l] = ua & vb
 
     out = 0
-    for k in range(d):
+    for k in range(sched.output_degree):
         acc = 0
         w_row = sched.W[k]
         for l in range(r):
@@ -372,13 +380,14 @@ def certify_gf2_schedule(
 ) -> GF2CertificateReport:
     """Verify exact `GF(2)` bilinearity across all `d^2` canonical basis pairs `(1 << i, 1 << j)`."""
     d = sched.degree
+    d_out = sched.output_degree
     r = sched.rank
     errors: List[str] = []
 
     dims_ok = (
         len(sched.U) == r
         and len(sched.V) == r
-        and len(sched.W) == d
+        and len(sched.W) == d_out
         and all(len(row) == d for row in sched.U)
         and all(len(row) == d for row in sched.V)
         and all(len(row) == r for row in sched.W)
@@ -1132,6 +1141,92 @@ def synthesize_aes_chudnovsky_rank24() -> GF2BilinearSchedule:
 _AES_ISO_CACHE = build_aes_to_binius_t3_isomorphism()
 
 
+# ============================================================================
+# 6. Binary 6x6 Toeplitz Matrix Multiplication (`Toep_6`, Wave 46 `TOEP6_RK71`)
+# ============================================================================
+
+# Certified 71-AND bilinear decomposition for 6x6 binary Toeplitz matrix-matrix
+# multiplication C = A * B over GF(2) (Wave 46 Note 296: 71 ANDs vs 78 prior
+# record [-8.97%] and 216 schoolbook [-67.13%]). Each triple (u, v, w) packs:
+#   - u: 11-bit mask on Toeplitz diagonals a[0..10] (A[i,j] = a[j - i + 5])
+#   - v: 11-bit mask on Toeplitz diagonals b[0..10] (B[j,k] = b[k - j + 5])
+#   - w: 36-bit mask on row-major output C[i,k] at bit (6*i + k).
+TOEP6_RK71_TRIPLES: Tuple[Tuple[int, int, int], ...] = (
+    (0x5C0, 0x011, 0x1050860C6), (0x210, 0x006, 0x3CFB07460), (0x4C4, 0x008, 0x166CEB0EE), (0x300, 0x013, 0x3EAD10005),
+    (0x010, 0x186, 0x1C6186186), (0x090, 0x086, 0x28BAC25A6), (0x011, 0x400, 0xC568BF676), (0x500, 0x014, 0x022C23265),
+    (0x008, 0x52C, 0x142040020), (0x440, 0x003, 0x3DD39ED9B), (0x006, 0x450, 0xE9E3BE78E), (0x348, 0x008, 0x2E0C521CE),
+    (0x0A0, 0x0A0, 0x000810224), (0x280, 0x009, 0x3EC77F3AC), (0x020, 0x020, 0xF3EFFF7EF), (0x014, 0x700, 0x02D95FE76),
+    (0x600, 0x00B, 0x388121994), (0x088, 0x088, 0x3CF3F6ABE), (0x030, 0x432, 0x5CB142040), (0x3C0, 0x01C, 0x160C71812),
+    (0x480, 0x013, 0x014285095), (0x3C0, 0x017, 0x023C77085), (0x23D, 0x200, 0x46EBD1746), (0x10D, 0x100, 0x508C5AE9E),
+    (0x640, 0x01F, 0x041041061), (0x104, 0x100, 0x52B001DF8), (0x340, 0x142, 0x000000830), (0x009, 0x300, 0xCDBB0E910),
+    (0x200, 0x36A, 0x000000810), (0x050, 0x056, 0x020C38F1E), (0x110, 0x116, 0x023C7BF5E), (0x3A8, 0x13C, 0x102040020),
+    (0x005, 0x2C0, 0xB5375478E), (0x028, 0x028, 0x204081020), (0x5C0, 0x013, 0x3EAD04283), (0x120, 0x1E3, 0x040020428),
+    (0x620, 0x027, 0x000000020), (0x12B, 0x1E0, 0x040000000), (0x01E, 0x600, 0xC5BA9BB56), (0x00A, 0x380, 0x541090ABE),
+    (0x096, 0x010, 0x15065E7BE), (0x01E, 0x100, 0xED532ED10), (0x060, 0x060, 0x020408122), (0x001, 0x7C0, 0x9A3860820),
+    (0x018, 0x440, 0x62F1E0000), (0x01D, 0x140, 0xD72090ABE), (0x280, 0x00F, 0x28AB9C85C), (0x018, 0x1C0, 0xD7ADE2810),
+    (0x01B, 0x600, 0x60FA9BB76), (0x00C, 0x1C8, 0x3A4C80810), (0x00A, 0x540, 0xD39180000), (0x005, 0x5C0, 0xBFAA44520),
+    (0x480, 0x003, 0x2D8317F48), (0x3C0, 0x016, 0x023C7872D), (0x1E0, 0x0C3, 0x000020408), (0x032, 0x430, 0x0C1000020),
+    (0x6C0, 0x018, 0x2AFD8B913), (0x080, 0x082, 0x144104124), (0x006, 0x690, 0x91223E78E), (0x22C, 0x200, 0x46EBD1F56),
+    (0x00F, 0x140, 0xCF2090ABE), (0x030, 0x402, 0x50A142040), (0x30C, 0x008, 0x38002B8FE), (0x008, 0x208, 0x3CE38EBBE),
+    (0x3B4, 0x128, 0x102040000), (0x05A, 0x330, 0x000000020), (0x017, 0x3C0, 0x84A570A8E), (0x440, 0x013, 0x15120AB32),
+    (0x016, 0x3D0, 0x65D7DE7BE), (0x5C0, 0x006, 0x1050860C5), (0x780, 0x017, 0x166CE42E5),
+)
+
+
+def toep6_mul_ref(a: int, b: int) -> int:
+    """Schoolbook `6 x 6` binary Toeplitz matrix-matrix product (`216` AND gates).
+    Inputs `a, b` are 11-bit integers (`A[i,j] = a[j-i+5]`, `B[j,k] = b[k-j+5]`);
+    returns the 36-bit row-major product `C[i,k]` at bit `6*i + k`.
+    """
+    a &= 0x7FF
+    b &= 0x7FF
+    out = 0
+    for i in range(6):
+        for k in range(6):
+            acc = 0
+            for j in range(6):
+                acc ^= ((a >> (j - i + 5)) & 1) & ((b >> (k - j + 5)) & 1)
+            if acc:
+                out |= 1 << (6 * i + k)
+    return out
+
+
+def toep6_mul_rk71(a: int, b: int) -> int:
+    """Evaluate the Wave 46 `TOEP6_RK71` (`71` ANDs, `-7` vs `78`, `-67.13%` vs `216`) schedule."""
+    a &= 0x7FF
+    b &= 0x7FF
+    out = 0
+    for u, v, w in TOEP6_RK71_TRIPLES:
+        if ((a & u).bit_count() & 1) and ((b & v).bit_count() & 1):
+            out ^= w
+    return out
+
+
+def synthesize_toep6_rk71() -> GF2BilinearSchedule:
+    """Return the explicit `(U, V, W)` `GF2BilinearSchedule` (`11 -> 36` bits, Rank `71`) for `Toep_6`."""
+    u_rows = tuple(int_to_gf2_bits(u, 11) for u, _, _ in TOEP6_RK71_TRIPLES)
+    v_rows = tuple(int_to_gf2_bits(v, 11) for _, v, _ in TOEP6_RK71_TRIPLES)
+    w_rows = tuple(
+        tuple((w >> k) & 1 for _, _, w in TOEP6_RK71_TRIPLES)
+        for k in range(36)
+    )
+    return GF2BilinearSchedule(
+        name="Toep6_GF2_Rank71",
+        target_name="Toep6_6x6_GF2",
+        degree=11,
+        rank=71,
+        U=u_rows,
+        V=v_rows,
+        W=w_rows,
+        out_degree=36,
+        schoolbook_ands_override=216,
+        description=(
+            "Wave 46 record 6x6 binary Toeplitz matrix-matrix product TOEP6_RK71: "
+            "71 AND gates (-7 vs 78 prior record, -67.13% vs 216 schoolbook)"
+        ),
+    )
+
+
 def summarize_binary_tower_benchmarks() -> Dict[str, object]:
     """Return complete summary table of Wiedemann `T_1..T_7`, Chudnovsky-`GF(4)` / Toom-`GF(16)`
     schedules, and AES `GF(2^8)` schedules for reproducible reporting.
@@ -1197,6 +1292,18 @@ def summarize_binary_tower_benchmarks() -> Dict[str, object]:
                 "schoolbook_and_gates": 64,
                 "and_reduction_vs_schoolbook_pct": aes_r24.and_reduction_vs_schoolbook_pct,
                 "matrix_xor_gates": aes_r24.naive_matrix_xor_gates,
+            },
+        },
+        "toeplitz_gf2": {
+            "TOEP6_RK71": {
+                "in_degree": 11,
+                "out_degree": 36,
+                "and_gates": len(TOEP6_RK71_TRIPLES),
+                "prev_record_and_gates": 78,
+                "schoolbook_and_gates": 216,
+                "and_reduction_vs_prev_pct": round((1.0 - len(TOEP6_RK71_TRIPLES) / 78) * 100.0, 2),
+                "and_reduction_vs_schoolbook_pct": round((1.0 - len(TOEP6_RK71_TRIPLES) / 216) * 100.0, 2),
+                "triples": TOEP6_RK71_TRIPLES,
             },
         },
     }

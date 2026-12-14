@@ -11,6 +11,7 @@ import unittest
 from zk_bilinear.binary_towers import (
     AES_POLY,
     GF2BilinearSchedule,
+    TOEP6_RK71_TRIPLES,
     aes_gf256_mul_isomorphic,
     aes_gf256_mul_ref,
     aes_to_binius_t3,
@@ -32,7 +33,10 @@ from zk_bilinear.binary_towers import (
     synthesize_binius_t3_chudnovsky_rank24,
     synthesize_binius_t4_chudnovsky_rank60,
     synthesize_binius_t4_toom_gf16_rank63,
+    synthesize_toep6_rk71,
     synthesize_wiedemann_schedule,
+    toep6_mul_ref,
+    toep6_mul_rk71,
     verify_wiedemann_tower_irreducibility,
     wiedemann_karatsuba_gate_counts,
 )
@@ -217,6 +221,59 @@ class TestBinaryTowersBiniusAndAES(unittest.TestCase):
             parse_hex_array("AES_GF256_RANK24_W"),
             tuple(gf2_bits_to_int(r) for r in aes_r24.W),
         )
+
+        m_toep = re.search(
+            r"pub const TOEP6_RK71:\s*\[\(u16,\s*u16,\s*u64\);\s*71\]\s*=\s*\[([^\]]+)\];",
+            rs_src,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(m_toep, "Missing TOEP6_RK71 in binary_tower.rs")
+        rs_triples = tuple(
+            (int(u, 16), int(v, 16), int(w, 16))
+            for u, v, w in re.findall(
+                r"\(\s*(0x[0-9a-fA-F]+)\s*,\s*(0x[0-9a-fA-F]+)\s*,\s*(0x[0-9a-fA-F]+)\s*\)",
+                m_toep.group(1),  # type: ignore[union-attr]
+            )
+        )
+        self.assertEqual(rs_triples, TOEP6_RK71_TRIPLES)
+
+    def test_07_toep6_rk71_121_basis_pairs_random_and_red_mutations(self) -> None:
+        """Verify Wave 46 TOEP6_RK71 (71 ANDs, -7 vs 78, -67.13% vs 216) across all 121 basis pairs."""
+        sched = synthesize_toep6_rk71()
+        self.assertEqual(sched.degree, 11)
+        self.assertEqual(sched.output_degree, 36)
+        self.assertEqual(sched.rank, 71)
+        self.assertEqual(sched.schoolbook_and_gates, 216)
+        self.assertEqual(sched.and_reduction_vs_schoolbook_pct, 67.13)
+
+        rep = certify_gf2_schedule(sched, toep6_mul_ref)
+        self.assertTrue(rep.passed, rep.errors)
+        self.assertEqual(rep.basis_pairs_checked, 121)
+
+        # Cross-check fast bitmask evaluator on all 121 basis pairs + 2,048 random pairs + boundaries
+        for i in range(11):
+            for j in range(11):
+                ea, eb = 1 << i, 1 << j
+                want = toep6_mul_ref(ea, eb)
+                self.assertEqual(toep6_mul_rk71(ea, eb), want)
+                self.assertEqual(evaluate_gf2_schedule(sched, ea, eb), want)
+
+        rng = random.Random(20261213)
+        for a, b in [(0, 0), (0x7FF, 0x7FF), (0xFFFF, 0xFFFF), (0x555, 0x2AA)] + [
+            (rng.randrange(2048), rng.randrange(2048)) for _ in range(2048)
+        ]:
+            self.assertEqual(toep6_mul_rk71(a, b), toep6_mul_ref(a, b))
+
+        # Fail-first mutations on U, V, W must fail RED
+        u_mut = [list(r) for r in sched.U]
+        u_mut[0][0] ^= 1
+        self.assertFalse(certify_gf2_schedule(replace(sched, U=tuple(tuple(r) for r in u_mut)), toep6_mul_ref).passed)
+        v_mut = [list(r) for r in sched.V]
+        v_mut[-1][-1] ^= 1
+        self.assertFalse(certify_gf2_schedule(replace(sched, V=tuple(tuple(r) for r in v_mut)), toep6_mul_ref).passed)
+        w_mut = [list(r) for r in sched.W]
+        w_mut[0][0] ^= 1
+        self.assertFalse(certify_gf2_schedule(replace(sched, W=tuple(tuple(r) for r in w_mut)), toep6_mul_ref).passed)
 
     def test_06_live_red_bit_flip_mutations_caught(self) -> None:
         """Fail-first mutation self-test: single bit-flips in `U`, `V`, `W`, non-binary entries,

@@ -466,6 +466,108 @@ pub const fn aes_gf256_mul_rank24(a: u8, b: u8) -> u8 {
     eval_rank24_u8(&AES_GF256_RANK24_UV, &AES_GF256_RANK24_W, a, b)
 }
 
+// ============================================================================
+// 6. Binary 6x6 Toeplitz Matrix Multiplication (`Toep_6`, Wave 46 `TOEP6_RK71`)
+// ============================================================================
+
+/// Certified `71`-AND bilinear decomposition for `6 x 6` binary Toeplitz matrix-matrix
+/// multiplication `C = A * B` over `GF(2)` (`71` ANDs vs `78` prior record and `216` schoolbook).
+/// Each triple `(u, v, w)` encodes 11-bit Toeplitz diagonal masks `u, v` (`A[i,j] = a[j-i+5]`,
+/// `B[j,k] = b[k-j+5]`) and a 36-bit row-major output mask `w` (`C[i,k]` at bit `6*i + k`).
+pub const TOEP6_RK71: [(u16, u16, u64); 71] = [
+    (0x5c0, 0x011, 0x1050860c6),
+    (0x210, 0x006, 0x3cfb07460),
+    (0x4c4, 0x008, 0x166ceb0ee),
+    (0x300, 0x013, 0x3ead10005),
+    (0x010, 0x186, 0x1c6186186),
+    (0x090, 0x086, 0x28bac25a6),
+    (0x011, 0x400, 0xc568bf676),
+    (0x500, 0x014, 0x022c23265),
+    (0x008, 0x52c, 0x142040020),
+    (0x440, 0x003, 0x3dd39ed9b),
+    (0x006, 0x450, 0xe9e3be78e),
+    (0x348, 0x008, 0x2e0c521ce),
+    (0x0a0, 0x0a0, 0x000810224),
+    (0x280, 0x009, 0x3ec77f3ac),
+    (0x020, 0x020, 0xf3efff7ef),
+    (0x014, 0x700, 0x02d95fe76),
+    (0x600, 0x00b, 0x388121994),
+    (0x088, 0x088, 0x3cf3f6abe),
+    (0x030, 0x432, 0x5cb142040),
+    (0x3c0, 0x01c, 0x160c71812),
+    (0x480, 0x013, 0x014285095),
+    (0x3c0, 0x017, 0x023c77085),
+    (0x23d, 0x200, 0x46ebd1746),
+    (0x10d, 0x100, 0x508c5ae9e),
+    (0x640, 0x01f, 0x041041061),
+    (0x104, 0x100, 0x52b001df8),
+    (0x340, 0x142, 0x000000830),
+    (0x009, 0x300, 0xcdbb0e910),
+    (0x200, 0x36a, 0x000000810),
+    (0x050, 0x056, 0x020c38f1e),
+    (0x110, 0x116, 0x023c7bf5e),
+    (0x3a8, 0x13c, 0x102040020),
+    (0x005, 0x2c0, 0xb5375478e),
+    (0x028, 0x028, 0x204081020),
+    (0x5c0, 0x013, 0x3ead04283),
+    (0x120, 0x1e3, 0x040020428),
+    (0x620, 0x027, 0x000000020),
+    (0x12b, 0x1e0, 0x040000000),
+    (0x01e, 0x600, 0xc5ba9bb56),
+    (0x00a, 0x380, 0x541090abe),
+    (0x096, 0x010, 0x15065e7be),
+    (0x01e, 0x100, 0xed532ed10),
+    (0x060, 0x060, 0x020408122),
+    (0x001, 0x7c0, 0x9a3860820),
+    (0x018, 0x440, 0x62f1e0000),
+    (0x01d, 0x140, 0xd72090abe),
+    (0x280, 0x00f, 0x28ab9c85c),
+    (0x018, 0x1c0, 0xd7ade2810),
+    (0x01b, 0x600, 0x60fa9bb76),
+    (0x00c, 0x1c8, 0x3a4c80810),
+    (0x00a, 0x540, 0xd39180000),
+    (0x005, 0x5c0, 0xbfaa44520),
+    (0x480, 0x003, 0x2d8317f48),
+    (0x3c0, 0x016, 0x023c7872d),
+    (0x1e0, 0x0c3, 0x000020408),
+    (0x032, 0x430, 0x0c1000020),
+    (0x6c0, 0x018, 0x2afd8b913),
+    (0x080, 0x082, 0x144104124),
+    (0x006, 0x690, 0x91223e78e),
+    (0x22c, 0x200, 0x46ebd1f56),
+    (0x00f, 0x140, 0xcf2090abe),
+    (0x030, 0x402, 0x50a142040),
+    (0x30c, 0x008, 0x38002b8fe),
+    (0x008, 0x208, 0x3ce38ebbe),
+    (0x3b4, 0x128, 0x102040000),
+    (0x05a, 0x330, 0x000000020),
+    (0x017, 0x3c0, 0x84a570a8e),
+    (0x440, 0x013, 0x15120ab32),
+    (0x016, 0x3d0, 0x65d7de7be),
+    (0x5c0, 0x006, 0x1050860c5),
+    (0x780, 0x017, 0x166ce42e5),
+];
+
+/// Evaluate `6 x 6` binary Toeplitz matrix-matrix multiplication over `GF(2)` using `71` ANDs.
+/// Inputs `a` and `b` are masked to their low `11` bits; returns the `36`-bit row-major product.
+#[inline]
+pub const fn toep6_mul_rk71(a: u16, b: u16) -> u64 {
+    let a11 = a & 0x07ff;
+    let b11 = b & 0x07ff;
+    let mut out = 0u64;
+    let mut idx = 0usize;
+    while idx < TOEP6_RK71.len() {
+        let (u, v, w) = TOEP6_RK71[idx];
+        let ua = (a11 & u).count_ones() & 1;
+        let vb = (b11 & v).count_ones() & 1;
+        if (ua & vb) != 0 {
+            out ^= w;
+        }
+        idx += 1;
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -649,6 +751,72 @@ mod tests {
             if x64 != 0 {
                 assert_eq!(gf2_64_mul(x64, gf2_64_inv(x64).unwrap()), 1);
             }
+        }
+    }
+
+    const fn toep6_schoolbook_ref(a: u16, b: u16) -> u64 {
+        let a11 = a & 0x07ff;
+        let b11 = b & 0x07ff;
+        let mut out = 0u64;
+        let mut i = 0usize;
+        while i < 6 {
+            let mut k = 0usize;
+            while k < 6 {
+                let mut acc = 0u64;
+                let mut j = 0usize;
+                while j < 6 {
+                    let ai = ((a11 >> (j + 5 - i)) & 1) as u64;
+                    let bj = ((b11 >> (k + 5 - j)) & 1) as u64;
+                    acc ^= ai & bj;
+                    j += 1;
+                }
+                if acc != 0 {
+                    out |= 1u64 << (6 * i + k);
+                }
+                k += 1;
+            }
+            i += 1;
+        }
+        out
+    }
+
+    #[test]
+    fn test_toep6_rk71_all_121_basis_pairs_and_random_inputs() {
+        assert_eq!(TOEP6_RK71.len(), 71);
+        for &(u, v, w) in &TOEP6_RK71 {
+            assert!(u < (1u16 << 11));
+            assert!(v < (1u16 << 11));
+            assert!(w < (1u64 << 36));
+        }
+        // Exhaustive 121 (11 x 11) GF(2) basis-pair verification (proves all 2^22 inputs):
+        for i in 0..11usize {
+            let ea = 1u16 << i;
+            for j in 0..11usize {
+                let eb = 1u16 << j;
+                assert_eq!(
+                    toep6_mul_rk71(ea, eb),
+                    toep6_schoolbook_ref(ea, eb),
+                    "TOEP6_RK71 basis mismatch at ({i}, {j})"
+                );
+            }
+        }
+        // Corner cases & high-bit masking checks:
+        for &(a, b) in &[
+            (0u16, 0u16),
+            (0x07ff, 0x07ff),
+            (0xffff, 0xffff),
+            (0x0555, 0x02aa),
+            (0x0020, 0x0020),
+        ] {
+            assert_eq!(toep6_mul_rk71(a, b), toep6_schoolbook_ref(a, b));
+        }
+        // Deterministic pseudo-random fuzz across 4,096 pairs:
+        let mut s = 0xD1B5_4A32_D192_ED03u64;
+        for _ in 0..4096 {
+            s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            let a = (s >> 16) as u16;
+            let b = (s >> 32) as u16;
+            assert_eq!(toep6_mul_rk71(a, b), toep6_schoolbook_ref(a, b));
         }
     }
 }
